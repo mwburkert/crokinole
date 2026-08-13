@@ -77,10 +77,13 @@ export function LeaderboardScreen(): ReactNode {
       .sort(compare(viewing));
   }, [games, viewing, isTonight, presentIds, players]);
 
-  // Someone who played and then went home still ranks on merit; only people who
-  // never played and aren't here drop to the bottom.
-  const ranked = rows.filter((row) => row.present || row.played);
-  const sittingOut = rows.filter((row) => !row.present && !row.played);
+  // Someone who played and then went home still ranks on merit. Unchecking
+  // "Show inactive" means "only the people actually playing tonight", so being
+  // marked in is not enough to survive it — you're listed once you've played.
+  // Early in a night that empties the list, which is why the box starts checked:
+  // marking people in before the first game is the default view, not this one.
+  const ranked = rows.filter((row) => row.played);
+  const sittingOut = rows.filter((row) => !row.played);
   const visible = showAbsent ? [...ranked, ...sittingOut] : ranked;
 
   return (
@@ -231,6 +234,11 @@ export function LeaderboardScreen(): ReactNode {
  */
 function compare(nightKeyValue: string): (a: Row, b: Row) => number {
   return (a, b) =>
+    // Sitting out is not a score. Somebody who hasn't played never outranks
+    // somebody who has, whatever the money says — otherwise their nothing ties
+    // with a real zero and the tiebreak drops them into the middle of the
+    // table. Past nights list only players who played, so this is inert there.
+    Number(b.played) - Number(a.played) ||
     b.netCents - a.netCents ||
     b.gamesWon - a.gamesWon ||
     a.gamesLost - b.gamesLost ||
