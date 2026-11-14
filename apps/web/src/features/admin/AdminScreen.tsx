@@ -57,7 +57,7 @@ export function AdminScreen(): ReactNode {
  *    the build its service worker already has until the new one installs *and*
  *    the page is reloaded — so a screenshot can honestly show code that was
  *    replaced an hour ago.
- *  - **There are two hosts.** `games.burkert.app` (Cloudflare Workers) and
+ *  - **There are two hosts.** `crokinole.burkert.app` (Cloudflare Workers; it was `games.burkert.app` until 2026-11-14) and
  *    `<deployment>.convex.site` (Convex static hosting) serve the same app from
  *    separate uploads, and they drift the moment one is deployed without the
  *    other.

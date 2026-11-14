@@ -9,7 +9,7 @@ is now a thing that can be wrong.
 
 | Thing | Where | State |
 |---|---|---|
-| Frontend | `games.burkert.app` | Cloudflare Workers static, custom domain |
+| Frontend | `crokinole.burkert.app` | Cloudflare Workers static, custom domain (was `games.burkert.app` until 2026-11-14) |
 | Backend | `wooden-puffin-241` (Convex **dev**) | in sync with the branch |
 | Old frontend | `wooden-puffin-241.convex.site` | retired — redirects |
 
@@ -59,6 +59,22 @@ trips when changes appeared on one and were asked for against the other.
 redeploy, which is the actual teardown. Deferred deliberately: it touches the
 deployment the game was about to run on, and a redirect got the whole user-facing
 benefit at none of the risk.
+
+## Moved to crokinole.burkert.app (2026-11-14)
+
+`games.burkert.app` is now a games homepage linking crokinole and sudoku (repo
+`mwburkert/games-home`). The `crokinole` Worker keeps serving the same uploaded build at
+`crokinole.burkert.app`; only its Custom Domain changed, with no rebuild. The homepage protects
+players in three ways:
+
+- It forwards every old link: any path, `?code=`, or `#…` on games.burkert.app goes to the same
+  place on crokinole.burkert.app. The `convex.site` redirect still points at games.burkert.app and
+  reaches crokinole this way.
+- It passes the saved passcode (`localStorage["crokinole:passcode"]`) along as `?code=`.
+- Its `/sw.js` retires the old service worker on games.burkert.app.
+
+`apps/web/wrangler.jsonc` now attaches `crokinole.burkert.app`. **Never deploy a build whose
+config still says games.burkert.app**: that would take the homepage's address.
 
 ## Unmerged work
 

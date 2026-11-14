@@ -48,7 +48,11 @@
     // matching Cloudflare's documented SPA example.
   },
 
-  // Attach games.burkert.app directly at deploy time.
+  // Attach crokinole.burkert.app directly at deploy time.
+  //
+  // Until 2026-11-14 this was games.burkert.app. That address is now the games homepage
+  // (repo mwburkert/games-home), which links here and forwards old crokinole links. Do not put
+  // games.burkert.app back here: a deploy would take the homepage's address away from it.
   //
   // Why this is in the config rather than "attach it in the dashboard
   // afterwards": for a Workers *Custom Domain* (custom_domain: true, as opposed
@@ -67,7 +71,7 @@
   // be created "on a zone you do not own".
   //
   // TWO ways this can fail on the very first deploy, both easy to recover from:
-  //   1. A DNS record already exists at games.burkert.app. Cloudflare "cannot
+  //   1. A DNS record already exists at crokinole.burkert.app. Cloudflare "cannot
   //      create a Custom Domain on a hostname with an existing CNAME DNS
   //      record" — delete that record in the dashboard, then redeploy.
   //   2. The zone is not active yet (nameservers still propagating after
@@ -79,13 +83,13 @@
   // Domain. Nothing else in this file needs to change.
   "routes": [
     {
-      "pattern": "games.burkert.app",
+      "pattern": "crokinole.burkert.app",
       "custom_domain": true
     }
   ],
 
   // No *.workers.dev URL. The whole point of putting this behind
-  // games.burkert.app is that Cloudflare Access gates it (07-PLATFORM.md §7.1);
+  // crokinole.burkert.app is that Cloudflare Access gates it (07-PLATFORM.md §7.1);
   // crokinole has no public route (§3.5). A crokinole.<subdomain>.workers.dev
   // hostname would be an ungated second front door to the same app that Access
   // does not cover, so it is switched off rather than left at its default true.
